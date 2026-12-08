@@ -1,0 +1,409 @@
+import type { Localized } from "./types";
+
+export const hotel = {
+  name: "Hotel Loanda",
+  legalName: "Loanda Hotel",
+  founded: 1972,
+  reopened: 2009,
+  rooms: 40,
+  category: 3,
+  checkIn: "14:00",
+  checkOut: "12:00",
+  address: "Rua Joaquim Kapango n.º 83, Ingombota, Luanda, Angola",
+  shortAddress: "Largo da Sagrada Família, Luanda",
+  phones: ["+244 926 797 220", "+244 922 907 733"],
+  phoneLinks: ["+244926797220", "+244922907733"],
+  emails: {
+    booking: "booking@loanda-hotel.ao",
+    info: "info@loanda-hotel.ao",
+    reception: "recepcao@loanda-hotel.ao",
+  },
+  whatsapp: "244922907733",
+  socials: {
+    facebook: "https://facebook.com/Loandahotel",
+    instagram: "https://www.instagram.com/loandahotel",
+    x: "https://x.com/loandahotel",
+    tiktok: "https://www.tiktok.com/@loandahotel",
+  },
+  maps:
+    "https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Kapango+83%2C+Ingombota%2C+Luanda%2C+Angola",
+} as const;
+
+export type Room = {
+  slug: string;
+  name: Localized;
+  description: Localized;
+  price: number;
+  size: string;
+  adults: number;
+  children: number;
+  bed?: Localized;
+  layout?: Localized;
+  images: string[];
+};
+
+export const rooms: Room[] = [
+  {
+    slug: "single-room",
+    name: { pt: "Quarto Individual", en: "Single Room" },
+    description: {
+      pt: "Um quarto acolhedor e bem equipado, com tudo o que precisa para uma estadia confortável.",
+      en: "A cozy and well-appointed room with everything you need for a comfortable stay.",
+    },
+    price: 89772.08,
+    size: "10,59 m²",
+    adults: 1,
+    children: 1,
+    bed: { pt: "1 cama individual", en: "1 single bed" },
+    images: ["/images/room-single-1.webp", "/images/room-single-2.webp"],
+  },
+  {
+    slug: "twin-room",
+    name: { pt: "Quarto Twin", en: "Twin Room" },
+    description: {
+      pt: "Um quarto twin espaçoso, com duas camas confortáveis, mobiliário moderno e comodidades essenciais para uma estadia relaxante.",
+      en: "A spacious twin room with two comfortable beds, modern furnishings and the essentials for a relaxing stay.",
+    },
+    price: 204300,
+    size: "18,53 m²",
+    adults: 2,
+    children: 1,
+    bed: { pt: "2 camas confortáveis", en: "2 comfortable beds" },
+    images: ["/images/room-twin.webp"],
+  },
+  {
+    slug: "double-room",
+    name: { pt: "Quarto Duplo", en: "Double Room" },
+    description: {
+      pt: "Um quarto confortável e bem equipado, com duas camas individuais, mobiliário moderno, uma área de trabalho privativa e tudo o que é necessário para uma estadia relaxante.",
+      en: "A comfortable and well-appointed room featuring two single beds, modern furnishings, a private workspace and all the essentials for a relaxing stay.",
+    },
+    price: 177110.45,
+    size: "18,53 m²",
+    adults: 2,
+    children: 2,
+    bed: { pt: "2 camas individuais", en: "2 single beds" },
+    images: ["/images/room-double.webp"],
+  },
+  {
+    slug: "suite",
+    name: { pt: "Suite", en: "Suite" },
+    description: {
+      pt: "A opção de alojamento mais requintada do hotel, com um quarto principal, uma elegante sala de estar privada e uma casa de banho confortável.",
+      en: "The hotel's finest accommodation, offering a master bedroom, an elegant private living room and a comfortable bathroom.",
+    },
+    price: 270415.8,
+    size: "18,53 m²",
+    adults: 2,
+    children: 1,
+    layout: {
+      pt: "Quarto principal + sala privada",
+      en: "Master bedroom + private living room",
+    },
+    images: [
+      "/images/room-suite-2.webp",
+      "/images/room-suite-1.webp",
+      "/images/suite-living-1.webp",
+      "/images/suite-living-2.webp",
+    ],
+  },
+  {
+    slug: "bridal-suite",
+    name: { pt: "Suite Nupcial", en: "Bridal Suite" },
+    description: {
+      pt: "A Suite Nupcial do hotel, com quarto principal, elegante sala de estar privativa e casa de banho confortável.",
+      en: "The hotel's bridal suite, with a master bedroom, an elegant private living room and a comfortable bathroom.",
+    },
+    price: 438584.68,
+    size: "18,53 m²",
+    adults: 2,
+    children: 1,
+    bed: { pt: "1 cama queen size", en: "1 queen size bed" },
+    images: [
+      "/images/room-bridal-2.webp",
+      "/images/room-bridal-1.webp",
+      "/images/room-bridal-3.webp",
+    ],
+  },
+];
+
+export type Experience = {
+  slug: string;
+  index: string;
+  kicker: Localized;
+  name: Localized;
+  title: Localized;
+  description: Localized;
+  image: string;
+  align: "left" | "right";
+};
+
+export const experiences: Experience[] = [
+  {
+    slug: "restaurant",
+    index: "01",
+    kicker: { pt: "Gastronomia", en: "Dining" },
+    name: { pt: "Restaurante 1576", en: "Restaurante 1576" },
+    title: {
+      pt: "Cozinha de excelência com vista sobre Luanda",
+      en: "Fine dining with a view over Luanda",
+    },
+    description: {
+      pt: "No nosso restaurante panorâmico, a gastronomia encontra a paisagem da cidade. Um espaço pensado para refeições memoráveis, do pequeno-almoço ao jantar.",
+      en: "In our panoramic restaurant, gastronomy meets the cityscape — a setting designed for memorable meals, from breakfast to dinner.",
+    },
+    image: "/images/restaurant.webp",
+    align: "left",
+  },
+  {
+    slug: "snack-bar",
+    index: "02",
+    kicker: { pt: "Bar & Petiscos", en: "Bar & Bites" },
+    name: { pt: "Snack Bar", en: "Snack Bar" },
+    title: {
+      pt: "Sabores informais, momentos sem pressa",
+      en: "Unhurried moments, casual flavours",
+    },
+    description: {
+      pt: "Petiscos e bebidas num ambiente descontraído, perfeito para um intervalo entre compromissos ou um fim de tarde tranquilo.",
+      en: "Snacks and drinks in a relaxed setting — perfect for a break between engagements or a quiet evening.",
+    },
+    image: "/images/snack-bar.webp",
+    align: "right",
+  },
+  {
+    slug: "events",
+    index: "03",
+    kicker: { pt: "Eventos", en: "Events" },
+    name: { pt: "Sala de Eventos", en: "Event Hall" },
+    title: {
+      pt: "O palco para as suas ocasiões",
+      en: "A stage for your occasions",
+    },
+    description: {
+      pt: "Palestras, espetáculos musicais e conferências num espaço versátil, com o apoio atento da nossa equipa.",
+      en: "Lectures, live music and conferences in a versatile space, supported by our attentive team.",
+    },
+    image: "/images/lounge.webp",
+    align: "left",
+  },
+  {
+    slug: "heritage",
+    index: "04",
+    kicker: { pt: "Arte & Património", en: "Art & Heritage" },
+    name: { pt: "A herança de Luanda", en: "The heritage of Luanda" },
+    title: {
+      pt: "A dois passos da história",
+      en: "Steps from history",
+    },
+    description: {
+      pt: "Junto à Igreja da Sagrada Família, património histórico e cultural nacional, o hotel respira a herança de Luanda — dentro e fora de portas.",
+      en: "Beside the Sagrada Família Church, a national historical and cultural heritage site, the hotel breathes Luanda's heritage — inside and out.",
+    },
+    image: "/images/sculpture.webp",
+    align: "right",
+  },
+];
+
+export type Service = {
+  key: string;
+  name: Localized;
+  description: Localized;
+};
+
+export const services: Service[] = [
+  {
+    key: "wifi",
+    name: { pt: "Wi-Fi gratuito", en: "Free Wi-Fi" },
+    description: {
+      pt: "Internet de alta velocidade em todo o hotel",
+      en: "High-speed internet throughout the property",
+    },
+  },
+  {
+    key: "events",
+    name: { pt: "Sala de eventos", en: "Event hall" },
+    description: {
+      pt: "Palestras, espetáculos musicais e conferências",
+      en: "Lectures, live music and conferences",
+    },
+  },
+  {
+    key: "dining",
+    name: { pt: "Alta gastronomia", en: "Fine dining" },
+    description: {
+      pt: "Cozinha de excelência no nosso restaurante",
+      en: "World-class cuisine at our restaurant",
+    },
+  },
+  {
+    key: "snack",
+    name: { pt: "Snack-bar", en: "Snack bar" },
+    description: { pt: "Petiscos e bebidas", en: "Snacks and drinks" },
+  },
+  {
+    key: "valet",
+    name: { pt: "Estacionamento com manobrista", en: "Valet parking" },
+    description: {
+      pt: "Serviço de estacionamento gratuito",
+      en: "Complimentary parking service",
+    },
+  },
+  {
+    key: "transfer",
+    name: { pt: "Transfer do aeroporto", en: "Airport transfer" },
+    description: {
+      pt: "Serviço de recolha de luxo no aeroporto",
+      en: "Luxury airport pickup service",
+    },
+  },
+  {
+    key: "concierge",
+    name: { pt: "Serviço 24 horas", en: "24/7 service" },
+    description: {
+      pt: "Serviço de concierge disponível 24 horas por dia",
+      en: "Round-the-clock concierge assistance",
+    },
+  },
+];
+
+export type GalleryItem = {
+  src: string;
+  alt: Localized;
+  caption: Localized;
+  aspect: string;
+};
+
+export const gallery: GalleryItem[] = [
+  {
+    src: "/images/exterior-full.webp",
+    alt: {
+      pt: "Fachada do Hotel Loanda em Luanda",
+      en: "Facade of Hotel Loanda in Luanda",
+    },
+    caption: { pt: "A fachada", en: "The facade" },
+    aspect: "aspect-[4/5]",
+  },
+  {
+    src: "/images/reception.webp",
+    alt: {
+      pt: "Recepção do Hotel Loanda",
+      en: "Reception at Hotel Loanda",
+    },
+    caption: { pt: "Recepção", en: "Reception" },
+    aspect: "aspect-[4/3]",
+  },
+  {
+    src: "/images/restaurant.webp",
+    alt: {
+      pt: "Restaurante panorâmico do Hotel Loanda",
+      en: "Panoramic restaurant at Hotel Loanda",
+    },
+    caption: { pt: "Restaurante 1576", en: "Restaurante 1576" },
+    aspect: "aspect-[3/2]",
+  },
+  {
+    src: "/images/room-suite-2.webp",
+    alt: { pt: "Suite do Hotel Loanda", en: "Suite at Hotel Loanda" },
+    caption: { pt: "Suite", en: "Suite" },
+    aspect: "aspect-[4/5]",
+  },
+  {
+    src: "/images/snack-bar.webp",
+    alt: {
+      pt: "Snack Bar do Hotel Loanda",
+      en: "Snack Bar at Hotel Loanda",
+    },
+    caption: { pt: "Snack Bar", en: "Snack Bar" },
+    aspect: "aspect-[4/3]",
+  },
+  {
+    src: "/images/lounge.webp",
+    alt: {
+      pt: "Lounge de espera do Hotel Loanda",
+      en: "Waiting lounge at Hotel Loanda",
+    },
+    caption: { pt: "Lounge de espera", en: "Waiting lounge" },
+    aspect: "aspect-[3/2]",
+  },
+  {
+    src: "/images/sculpture.webp",
+    alt: {
+      pt: "Escultura em madeira no Hotel Loanda",
+      en: "Wooden sculpture at Hotel Loanda",
+    },
+    caption: { pt: "Arte & património", en: "Art & heritage" },
+    aspect: "aspect-[4/3]",
+  },
+  {
+    src: "/images/room-bridal-3.webp",
+    alt: {
+      pt: "Suite Nupcial do Hotel Loanda",
+      en: "Bridal Suite at Hotel Loanda",
+    },
+    caption: { pt: "Suite Nupcial", en: "Bridal Suite" },
+    aspect: "aspect-[4/5]",
+  },
+  {
+    src: "/images/suite-living-1.webp",
+    alt: {
+      pt: "Sala privada da Suite do Hotel Loanda",
+      en: "Private living room of the Suite at Hotel Loanda",
+    },
+    caption: { pt: "Sala privada", en: "Private living room" },
+    aspect: "aspect-[3/2]",
+  },
+  {
+    src: "/images/room-double.webp",
+    alt: {
+      pt: "Quarto Duplo do Hotel Loanda",
+      en: "Double Room at Hotel Loanda",
+    },
+    caption: { pt: "Quarto Duplo", en: "Double Room" },
+    aspect: "aspect-[4/3]",
+  },
+  {
+    src: "/images/hero-exterior.webp",
+    alt: {
+      pt: "Entrada principal do Hotel Loanda",
+      en: "Main entrance of Hotel Loanda",
+    },
+    caption: { pt: "Entrada principal", en: "Main entrance" },
+    aspect: "aspect-[4/3]",
+  },
+  {
+    src: "/images/room-single-2.webp",
+    alt: {
+      pt: "Quarto Individual do Hotel Loanda",
+      en: "Single Room at Hotel Loanda",
+    },
+    caption: { pt: "Quarto Individual", en: "Single Room" },
+    aspect: "aspect-[4/5]",
+  },
+];
+
+export type Testimonial = {
+  handle: string;
+  quote: Localized;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    handle: "lubanzadiamatoss",
+    quote: {
+      pt: "Foi maravilhoso, obrigada pela experiência.",
+      en: "It was wonderful — thank you for the experience.",
+    },
+  },
+  {
+    handle: "silvionascimento0",
+    quote: { pt: "❤️🔥🔥", en: "❤️🔥🔥" },
+  },
+  {
+    handle: "joseesreis",
+    quote: {
+      pt: "Excelente, repito Excelente 👏🔥",
+      en: "Excellent — I'll say it again, excellent 👏🔥",
+    },
+  },
+];
