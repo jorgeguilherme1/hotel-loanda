@@ -141,7 +141,7 @@ export function SiteHeader() {
               onClick={toggle}
               aria-label={t.common.toggleTheme}
               aria-pressed={theme === "light"}
-              className="hidden size-9 items-center justify-center border border-white/15 text-ivory transition-colors hover:border-champagne hover:text-champagne sm:flex"
+              className="flex size-9 shrink-0 items-center justify-center border border-white/15 text-ivory transition-colors hover:border-champagne hover:text-champagne"
             >
               {theme === "dark" ? (
                 <Sun className="size-4" />
