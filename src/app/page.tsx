@@ -2,6 +2,7 @@ import { LanguageProvider } from "@/lib/i18n";
 import { ThemeProvider } from "@/lib/theme";
 import { BookingProvider } from "@/lib/booking-context";
 import { MuiProvider } from "@/components/mui-provider";
+import { WelcomeScreen } from "@/components/welcome-screen";
 import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteHeader } from "@/components/site-header";
 import { Hero } from "@/components/hero";
@@ -21,6 +22,7 @@ export default function Home() {
       <ThemeProvider>
         <MuiProvider>
           <BookingProvider>
+            <WelcomeScreen />
             <ScrollProgress />
             <SiteHeader />
             <main>

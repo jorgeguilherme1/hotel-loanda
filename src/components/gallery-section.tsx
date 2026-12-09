@@ -143,6 +143,7 @@ export function GallerySection() {
                       src={current.src}
                       alt={current.alt[lang]}
                       fill
+                      quality={85}
                       sizes="100vw"
                       className="object-contain"
                     />

@@ -112,6 +112,7 @@ function RoomDetailPanel({
                 src={room.images[safeIndex]}
                 alt={`${room.name[lang]} — ${safeIndex + 1}`}
                 fill
+                quality={85}
                 sizes="(max-width: 1024px) 100vw, 55vw"
                 className="object-cover"
               />

@@ -28,7 +28,9 @@ export function Hero() {
         src="/images/hero-exterior.webp"
         alt={t.hero.imageAlt}
         fill
-        priority
+        preload
+        fetchPriority="high"
+        quality={85}
         sizes="100vw"
         className="animate-kenburns object-cover object-center"
       />

@@ -51,6 +51,11 @@ const pt = {
     nights: "noites",
     logoAlt: "Hotel Loanda",
   },
+  welcome: {
+    title: "Bem-vindo ao Hotel Loanda",
+    subtitle: "A preparar a sua experiência",
+    loading: "A carregar",
+  },
   hero: {
     eyebrow: "Luanda · Angola",
     titleA: "A arte de receber",
@@ -240,6 +245,11 @@ const en: typeof pt = {
     night: "night",
     nights: "nights",
     logoAlt: "Hotel Loanda",
+  },
+  welcome: {
+    title: "Welcome to Hotel Loanda",
+    subtitle: "Preparing your experience",
+    loading: "Loading",
   },
   hero: {
     eyebrow: "Luanda · Angola",

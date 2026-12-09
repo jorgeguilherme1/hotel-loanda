@@ -10,9 +10,11 @@ const LOGO_RATIO = 121 / 560;
 export function Logo({
   className,
   width = 150,
+  eager = false,
 }: {
   className?: string;
   width?: number;
+  eager?: boolean;
 }) {
   const { t } = useLang();
   const height = Math.round(width * LOGO_RATIO);
@@ -28,7 +30,7 @@ export function Logo({
         alt={t.common.logoAlt}
         width={width}
         height={height}
-        priority
+        loading={eager ? "eager" : "lazy"}
         className="h-auto w-auto"
         style={{ width }}
       />

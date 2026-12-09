@@ -87,7 +87,7 @@ export function SiteHeader() {
         )}
       >
         <div className="container-luxe flex items-center justify-between gap-6">
-          <Logo width={130} className="shrink-0" />
+          <Logo width={130} className="shrink-0" eager />
 
           <nav className="hidden items-center gap-7 lg:flex">
             {navItems.map((item) => (
