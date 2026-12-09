@@ -11,19 +11,19 @@ export const hotel = {
   checkOut: "12:00",
   address: "Rua Joaquim Kapango nº 83, Luanda, Angola",
   shortAddress: "Largo da Sagrada Família, Luanda",
-  phones: ["+244 926 797 220"],
-  phoneLinks: ["+244926797220"],
+  phones: ["+244 926 797 220", "+244 922 907 733"],
+  phoneLinks: ["+244926797220", "+244922907733"],
   emails: {
-    booking: "lonadahotelrecepcao@gmail.com",
-    info: "lonadahotelrecepcao@gmail.com",
-    reception: "lonadahotelrecepcao@gmail.com",
+    booking: "booking@loandahotel.ao",
+    info: "info@loandahotel.ao",
+    reception: "recepcao@loandahotel.ao",
   },
   whatsapp: "244926797220",
   socials: {
     facebook: "https://facebook.com/Loandahotel",
-    instagram: "https://www.instagram.com/loandahotel",
-    x: "https://x.com/loandahotel",
-    tiktok: "https://www.tiktok.com/@loandahotel",
+    instagram: "https://www.instagram.com/hotel_loanda",
+    x: "https://x.com/HotelLoanda",
+    tiktok: "https://www.tiktok.com/@loanda.hotel",
   },
   maps:
     "https://www.google.com/maps/search/?api=1&query=Rua+Joaquim+Kapango+83%2C+Ingombota%2C+Luanda%2C+Angola",
@@ -32,6 +32,8 @@ export const hotel = {
 export type Room = {
   slug: string;
   name: Localized;
+  /** Short line for the room card; the full description is in the detail modal. */
+  summary: Localized;
   description: Localized;
   price: number;
   weekdaySingle?: number;
@@ -58,6 +60,10 @@ export const rooms: Room[] = [
   {
     slug: "single-room",
     name: { pt: "Quarto Individual", en: "Single Room" },
+    summary: {
+      pt: "Acolhedor e bem equipado, ideal para quem viaja sozinho.",
+      en: "Cozy and well equipped, ideal for solo travellers.",
+    },
     description: {
       pt: "Um quarto acolhedor e bem equipado, com tudo o que precisa para uma estadia confortável.",
       en: "A cozy and well-appointed room with everything you need for a comfortable stay.",
@@ -78,9 +84,13 @@ export const rooms: Room[] = [
   {
     slug: "twin-room",
     name: { pt: "Quarto Twin", en: "Twin Room" },
+    summary: {
+      pt: "Espaçoso, com mobiliário moderno e tudo o que precisa para relaxar.",
+      en: "Spacious, with modern furnishings and everything you need to unwind.",
+    },
     description: {
-      pt: "Um quarto twin espaçoso, com duas camas confortáveis, mobiliário moderno e comodidades essenciais para uma estadia relaxante.",
-      en: "A spacious twin room with two comfortable beds, modern furnishings and the essentials for a relaxing stay.",
+      pt: "Um quarto espaçoso, com cama queen size, mobiliário moderno e comodidades essenciais para uma estadia relaxante.",
+      en: "A spacious room with a queen size bed, modern furnishings and the essentials for a relaxing stay.",
     },
     price: 204300,
     weekdaySingle: 138470,
@@ -98,12 +108,16 @@ export const rooms: Room[] = [
     size: "18,53 m²",
     adults: 2,
     children: 1,
-    bed: { pt: "2 camas confortáveis", en: "2 comfortable beds" },
+    bed: { pt: "1 cama queen size", en: "1 queen size bed" },
     images: ["/images/room-twin.webp"],
   },
   {
     slug: "double-room",
     name: { pt: "Quarto Duplo", en: "Double Room" },
+    summary: {
+      pt: "Confortável, com mobiliário moderno e área de trabalho privativa.",
+      en: "Comfortable, with modern furnishings and a private workspace.",
+    },
     description: {
       pt: "Um quarto confortável e bem equipado, com duas camas individuais, mobiliário moderno, uma área de trabalho privativa e tudo o que é necessário para uma estadia relaxante.",
       en: "A comfortable and well-appointed room featuring two single beds, modern furnishings, a private workspace and all the essentials for a relaxing stay.",
@@ -130,6 +144,10 @@ export const rooms: Room[] = [
   {
     slug: "suite",
     name: { pt: "Suite", en: "Suite" },
+    summary: {
+      pt: "O nosso alojamento mais requintado, com espaço e privacidade.",
+      en: "Our most refined accommodation, with space and privacy.",
+    },
     description: {
       pt: "A opção de alojamento mais requintada do hotel, com um quarto principal, uma elegante sala de estar privada e uma casa de banho confortável.",
       en: "The hotel's finest accommodation, offering a master bedroom, an elegant private living room and a comfortable bathroom.",
@@ -150,6 +168,7 @@ export const rooms: Room[] = [
     size: "18,53 m²",
     adults: 2,
     children: 1,
+    bed: { pt: "1 cama king size", en: "1 king size bed" },
     layout: {
       pt: "Quarto principal + sala privada",
       en: "Master bedroom + private living room",
@@ -164,6 +183,10 @@ export const rooms: Room[] = [
   {
     slug: "bridal-suite",
     name: { pt: "Suite Nupcial", en: "Bridal Suite" },
+    summary: {
+      pt: "Pensada para celebrar a dois, com todo o requinte e privacidade.",
+      en: "Designed for couples to celebrate, with refinement and privacy.",
+    },
     description: {
       pt: "A Suite Nupcial do hotel, com quarto principal, elegante sala de estar privativa e casa de banho confortável.",
       en: "The hotel's bridal suite, with a master bedroom, an elegant private living room and a comfortable bathroom.",
@@ -179,11 +202,7 @@ export const rooms: Room[] = [
     adults: 2,
     children: 1,
     bed: { pt: "1 cama queen size", en: "1 queen size bed" },
-    images: [
-      "/images/room-bridal-2.webp",
-      "/images/room-bridal-1.webp",
-      "/images/room-bridal-3.webp",
-    ],
+    images: ["/images/room-bridal-decorated.webp"],
   },
 ];
 
@@ -244,7 +263,7 @@ export const experiences: Experience[] = [
       pt: "Palestras, espetáculos musicais e conferências num espaço versátil, com o apoio atento da nossa equipa.",
       en: "Lectures, live music and conferences in a versatile space, supported by our attentive team.",
     },
-    image: "/images/lounge.webp",
+    image: "/images/events-room.webp",
     align: "left",
   },
   {
@@ -396,10 +415,10 @@ export const gallery: GalleryItem[] = [
     aspect: "aspect-[4/3]",
   },
   {
-    src: "/images/room-bridal-3.webp",
+    src: "/images/room-bridal-decorated.webp",
     alt: {
-      pt: "Suite Nupcial do Hotel Loanda",
-      en: "Bridal Suite at Hotel Loanda",
+      pt: "Suite Nupcial do Hotel Loanda decorada com rosas e velas",
+      en: "Bridal Suite at Hotel Loanda decorated with roses and candles",
     },
     caption: { pt: "Suite Nupcial", en: "Bridal Suite" },
     aspect: "aspect-[4/5]",

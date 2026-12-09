@@ -27,37 +27,42 @@ export function AboutSection() {
 
       <div className="container-luxe grid items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <Reveal className="relative">
-          <div className="relative">
-            <div className="theme-dark relative aspect-[4/5] w-[86%] overflow-hidden">
-              <Image
-                src="/images/reception.webp"
-                alt={t.about.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="object-cover"
+          <div className="relative pt-3 pl-3 sm:pb-[22%]">
+            <div className="relative w-full sm:w-[88%]">
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -left-3 -top-3 h-full w-full border border-champagne/40"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/55 via-transparent to-transparent" />
-            </div>
-
-            <div className="absolute -bottom-8 right-0 hidden w-[48%] overflow-hidden border-4 border-ink shadow-luxe sm:block">
-              <div className="relative aspect-[4/3]">
+              <div className="theme-dark relative aspect-[3/2] w-full overflow-hidden shadow-luxe">
                 <Image
-                  src="/images/sculpture.webp"
-                  alt={t.about.secondaryAlt}
+                  src="/images/reception.webp"
+                  alt={t.about.imageAlt}
                   fill
-                  sizes="30vw"
-                  className="object-cover"
+                  quality={85}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 85vw, 640px"
+                  className="object-cover object-center"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
+                <div className="glass-strong absolute bottom-4 left-4 flex items-center gap-3 px-4 py-3">
+                  <span className="h-px w-8 bg-champagne" />
+                  <span className="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/80">
+                    {t.about.caption}
+                  </span>
+                </div>
               </div>
             </div>
 
-            <div className="pointer-events-none absolute left-0 top-0 h-full w-[86%] translate-x-3 -translate-y-3 border border-champagne/25" />
-
-            <div className="glass-strong absolute bottom-4 left-4 flex items-center gap-3 px-4 py-3">
-              <span className="h-px w-8 bg-champagne" />
-              <span className="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/80">
-                {t.about.caption}
-              </span>
+            <div className="absolute bottom-0 right-0 hidden w-[46%] overflow-hidden border-4 border-ink shadow-luxe sm:block">
+              <div className="relative aspect-[4/3]">
+                <Image
+                  src="/images/about-room.webp"
+                  alt={t.about.secondaryAlt}
+                  fill
+                  quality={85}
+                  sizes="(max-width: 1024px) 45vw, 320px"
+                  className="object-cover"
+                />
+              </div>
             </div>
           </div>
         </Reveal>

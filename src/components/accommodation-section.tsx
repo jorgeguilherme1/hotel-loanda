@@ -18,21 +18,14 @@ export function AccommodationSection() {
   return (
     <section id="rooms" className="relative bg-charcoal py-24 lg:py-32">
       <div className="container-luxe">
-        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <Reveal>
-            <SectionHeading
-              eyebrow={t.rooms.eyebrow}
-              titleA={t.rooms.titleA}
-              titleB={t.rooms.titleB}
-              subtitle={t.rooms.subtitle}
-            />
-          </Reveal>
-          <Reveal delay={0.1}>
-            <p className="max-w-xs text-xs leading-relaxed text-muted lg:text-right">
-              {t.rooms.note}
-            </p>
-          </Reveal>
-        </div>
+        <Reveal>
+          <SectionHeading
+            eyebrow={t.rooms.eyebrow}
+            titleA={t.rooms.titleA}
+            titleB={t.rooms.titleB}
+            subtitle={t.rooms.subtitle}
+          />
+        </Reveal>
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room, index) => (
@@ -64,8 +57,8 @@ export function AccommodationSection() {
                   <h3 className="font-display text-2xl text-ivory">
                     {room.name[lang]}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
-                    {room.description[lang]}
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {room.summary[lang]}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-[0.68rem] text-sand/70">
                     <span>

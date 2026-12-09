@@ -7,6 +7,7 @@ import {
   FacebookIcon,
   InstagramIcon,
   TikTokIcon,
+  WhatsAppIcon,
   XIcon,
 } from "./brand-icons";
 import { useLang } from "@/lib/i18n";
@@ -17,6 +18,11 @@ const socials = [
   { label: "Instagram", href: hotel.socials.instagram, Icon: InstagramIcon },
   { label: "X", href: hotel.socials.x, Icon: XIcon },
   { label: "TikTok", href: hotel.socials.tiktok, Icon: TikTokIcon },
+  {
+    label: "WhatsApp",
+    href: `https://wa.me/${hotel.whatsapp}`,
+    Icon: WhatsAppIcon,
+  },
 ];
 
 export function SiteFooter() {
@@ -101,6 +107,14 @@ export function SiteFooter() {
                   className="link-underline transition-colors hover:text-champagne"
                 >
                   {hotel.emails.info}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${hotel.emails.reception}`}
+                  className="link-underline transition-colors hover:text-champagne"
+                >
+                  {hotel.emails.reception}
                 </a>
               </li>
             </ul>

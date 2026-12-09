@@ -108,13 +108,23 @@ function RoomDetailPanel({
               transition={{ duration: 0.35 }}
               className="absolute inset-0"
             >
+              {/* Blurred fill behind the photo, so any orientation fits without cropping. */}
+              <Image
+                src={room.images[safeIndex]}
+                alt=""
+                aria-hidden
+                fill
+                quality={75}
+                sizes="10vw"
+                className="scale-110 object-cover opacity-60 blur-2xl"
+              />
               <Image
                 src={room.images[safeIndex]}
                 alt={`${room.name[lang]} — ${safeIndex + 1}`}
                 fill
                 quality={85}
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover"
+                className="object-contain"
               />
             </motion.div>
           </AnimatePresence>
@@ -305,13 +315,6 @@ function RoomDetailPanel({
           </p>
           <p className="mt-1 font-display text-3xl text-champagne">
             {formatPrice(room.price, lang)}
-          </p>
-          <p className="mt-1 text-xs text-muted">{t.rooms.rateNote}</p>
-          <p className="mt-2 text-[0.68rem] leading-relaxed text-sand/70">
-            {t.rooms.validity}
-          </p>
-          <p className="mt-1 text-[0.68rem] leading-relaxed text-sand/70">
-            {t.rooms.guarantee} · {t.rooms.vatNote}
           </p>
         </div>
 

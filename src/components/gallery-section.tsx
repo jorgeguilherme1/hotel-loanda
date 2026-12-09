@@ -8,8 +8,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { gallery } from "@/lib/content";
-import { cn } from "@/lib/utils";
 import { useMounted } from "@/lib/use-mounted";
+import { GalleryVideo } from "./gallery-video";
 import { Reveal } from "./reveal";
 import { MuiScope } from "./mui-scope";
 import { SectionHeading } from "./section-heading";
@@ -70,38 +70,37 @@ export function GallerySection() {
           />
         </Reveal>
 
-        <p className="mt-6 text-center text-[0.6rem] uppercase tracking-[0.28em] text-muted">
+        <Reveal delay={0.08}>
+          <GalleryVideo />
+        </Reveal>
+
+        <p className="mt-10 text-center text-[0.6rem] uppercase tracking-[0.28em] text-muted">
           {t.gallery.hint}
         </p>
 
-        <div className="mt-12 columns-1 gap-4 sm:columns-2 lg:columns-3">
+        <ul className="mx-auto mt-5 grid max-w-5xl grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 lg:grid-cols-6">
           {gallery.map((item, index) => (
-            <button
-              key={item.src}
-              type="button"
-              onClick={() => setActive(index)}
-              aria-label={`${t.aria.openLightbox} — ${item.caption[lang]}`}
-              className="theme-dark group relative mb-4 block w-full break-inside-avoid overflow-hidden text-left"
-            >
-              <div className={cn("relative w-full", item.aspect)}>
+            <li key={item.src}>
+              <button
+                type="button"
+                onClick={() => setActive(index)}
+                aria-label={`${t.aria.openLightbox} — ${item.caption[lang]}`}
+                className="theme-dark group relative block aspect-square w-full overflow-hidden border border-white/10 transition-colors duration-300 hover:border-champagne/60 focus-visible:border-champagne"
+              >
                 <Image
                   src={item.src}
                   alt={item.alt[lang]}
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-[1300ms] ease-out group-hover:scale-105"
+                  sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 160px"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                 />
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-              <div className="absolute inset-x-0 bottom-0 translate-y-3 p-5 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-                <span className="eyebrow">{item.caption[lang]}</span>
-              </div>
-              <span className="absolute right-4 top-4 flex size-9 items-center justify-center border border-white/25 bg-ink/40 text-ivory opacity-0 backdrop-blur transition-opacity duration-500 group-hover:opacity-100">
-                <Maximize2 className="size-4" />
-              </span>
-            </button>
+                <span className="absolute inset-0 flex items-center justify-center bg-ink/45 text-ivory opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <Maximize2 className="size-4" />
+                </span>
+              </button>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
       {mounted &&

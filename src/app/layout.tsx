@@ -23,7 +23,7 @@ const description =
   "Hotel de 3 estrelas no centro histórico de Luanda, a dois passos da Igreja da Sagrada Família. 40 quartos, restaurante panorâmico, snack bar, sala de eventos e serviço 24 horas.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.loanda-hotel.ao"),
+  metadataBase: new URL("https://www.loandahotel.ao"),
   title: {
     default: title,
     template: "%s · Hotel Loanda",
@@ -83,8 +83,8 @@ const jsonLd = {
   "@type": "Hotel",
   name: hotel.name,
   description,
-  url: "https://www.loanda-hotel.ao",
-  image: "https://www.loanda-hotel.ao/images/hero-exterior.webp",
+  url: "https://www.loandahotel.ao",
+  image: "https://www.loandahotel.ao/images/hero-exterior.webp",
   telephone: hotel.phones[0],
   email: hotel.emails.booking,
   address: {

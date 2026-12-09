@@ -8,6 +8,7 @@ import {
   FacebookIcon,
   InstagramIcon,
   TikTokIcon,
+  WhatsAppIcon,
   XIcon,
 } from "./brand-icons";
 import { useLang } from "@/lib/i18n";
@@ -21,6 +22,11 @@ const socials = [
   { label: "Instagram", href: hotel.socials.instagram, Icon: InstagramIcon },
   { label: "X", href: hotel.socials.x, Icon: XIcon },
   { label: "TikTok", href: hotel.socials.tiktok, Icon: TikTokIcon },
+  {
+    label: "WhatsApp",
+    href: `https://wa.me/${hotel.whatsapp}`,
+    Icon: WhatsAppIcon,
+  },
 ];
 
 function InfoRow({
@@ -109,6 +115,12 @@ export function ContactSection() {
                     className="link-underline w-fit transition-colors hover:text-champagne"
                   >
                     {hotel.emails.info}
+                  </a>
+                  <a
+                    href={`mailto:${hotel.emails.reception}`}
+                    className="link-underline w-fit transition-colors hover:text-champagne"
+                  >
+                    {hotel.emails.reception}
                   </a>
                 </span>
               </InfoRow>
