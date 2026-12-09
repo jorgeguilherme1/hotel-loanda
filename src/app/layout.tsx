@@ -89,7 +89,7 @@ const jsonLd = {
   email: hotel.emails.booking,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Rua Joaquim Kapango, n.º 83, Ingombota",
+    streetAddress: "Rua Joaquim Kapango nº 83",
     addressLocality: "Luanda",
     addressRegion: "Luanda",
     addressCountry: "AO",
@@ -99,7 +99,7 @@ const jsonLd = {
   numberOfRooms: hotel.rooms,
   checkinTime: hotel.checkIn,
   checkoutTime: hotel.checkOut,
-  priceRange: "Kz 89.772 – Kz 438.585",
+  priceRange: "Kz 80.794 – Kz 438.585",
   currenciesAccepted: "AOA",
   sameAs: [
     hotel.socials.facebook,

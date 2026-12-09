@@ -9,16 +9,16 @@ export const hotel = {
   category: 3,
   checkIn: "14:00",
   checkOut: "12:00",
-  address: "Rua Joaquim Kapango n.º 83, Ingombota, Luanda, Angola",
+  address: "Rua Joaquim Kapango nº 83, Luanda, Angola",
   shortAddress: "Largo da Sagrada Família, Luanda",
-  phones: ["+244 926 797 220", "+244 922 907 733"],
-  phoneLinks: ["+244926797220", "+244922907733"],
+  phones: ["+244 926 797 220"],
+  phoneLinks: ["+244926797220"],
   emails: {
-    booking: "booking@loanda-hotel.ao",
-    info: "info@loanda-hotel.ao",
-    reception: "recepcao@loanda-hotel.ao",
+    booking: "lonadahotelrecepcao@gmail.com",
+    info: "lonadahotelrecepcao@gmail.com",
+    reception: "lonadahotelrecepcao@gmail.com",
   },
-  whatsapp: "244922907733",
+  whatsapp: "244926797220",
   socials: {
     facebook: "https://facebook.com/Loandahotel",
     instagram: "https://www.instagram.com/loandahotel",
@@ -34,6 +34,18 @@ export type Room = {
   name: Localized;
   description: Localized;
   price: number;
+  weekdaySingle?: number;
+  weekdayDouble?: number;
+  weekendSingle?: number;
+  weekendDouble?: number;
+  extraBed?: number;
+  usd?: {
+    weekdaySingle?: string;
+    weekdayDouble?: string;
+    weekendSingle?: string;
+    weekendDouble?: string;
+    extraBed?: string;
+  };
   size: string;
   adults: number;
   children: number;
@@ -51,6 +63,12 @@ export const rooms: Room[] = [
       en: "A cozy and well-appointed room with everything you need for a comfortable stay.",
     },
     price: 89772.08,
+    weekdaySingle: 89772.08,
+    weekendSingle: 80794.87,
+    usd: {
+      weekdaySingle: "$92,26",
+      weekendSingle: "$83,03",
+    },
     size: "10,59 m²",
     adults: 1,
     children: 1,
@@ -65,6 +83,18 @@ export const rooms: Room[] = [
       en: "A spacious twin room with two comfortable beds, modern furnishings and the essentials for a relaxing stay.",
     },
     price: 204300,
+    weekdaySingle: 138470,
+    weekdayDouble: 204300,
+    weekendSingle: 124623,
+    weekendDouble: 183870,
+    extraBed: 30000,
+    usd: {
+      weekdaySingle: "$142,31",
+      weekdayDouble: "$209,96",
+      weekendSingle: "$128,08",
+      weekendDouble: "$188,97",
+      extraBed: "$30,83",
+    },
     size: "18,53 m²",
     adults: 2,
     children: 1,
@@ -79,6 +109,18 @@ export const rooms: Room[] = [
       en: "A comfortable and well-appointed room featuring two single beds, modern furnishings, a private workspace and all the essentials for a relaxing stay.",
     },
     price: 177110.45,
+    weekdaySingle: 111580.84,
+    weekdayDouble: 177110.45,
+    weekendSingle: 100422.76,
+    weekendDouble: 159399.41,
+    extraBed: 30000,
+    usd: {
+      weekdaySingle: "$114,67",
+      weekdayDouble: "$182,02",
+      weekendSingle: "$103,21",
+      weekendDouble: "$163,82",
+      extraBed: "$30,83",
+    },
     size: "18,53 m²",
     adults: 2,
     children: 2,
@@ -93,6 +135,18 @@ export const rooms: Room[] = [
       en: "The hotel's finest accommodation, offering a master bedroom, an elegant private living room and a comfortable bathroom.",
     },
     price: 270415.8,
+    weekdaySingle: 180277.2,
+    weekdayDouble: 270415.8,
+    weekendSingle: 162249.48,
+    weekendDouble: 243374.22,
+    extraBed: 30000,
+    usd: {
+      weekdaySingle: "$185,27",
+      weekdayDouble: "$277,91",
+      weekendSingle: "$166,75",
+      weekendDouble: "$250,12",
+      extraBed: "$30,83",
+    },
     size: "18,53 m²",
     adults: 2,
     children: 1,
@@ -115,6 +169,12 @@ export const rooms: Room[] = [
       en: "The hotel's bridal suite, with a master bedroom, an elegant private living room and a comfortable bathroom.",
     },
     price: 438584.68,
+    weekdayDouble: 438584.68,
+    weekendDouble: 438584.68,
+    usd: {
+      weekdayDouble: "$450,74",
+      weekendDouble: "$450,74",
+    },
     size: "18,53 m²",
     adults: 2,
     children: 1,

@@ -209,6 +209,55 @@ function RoomDetailPanel({
           {room.description[lang]}
         </p>
 
+        <div className="mt-5 border-y border-white/10 py-4 text-xs">
+          <div className="grid grid-cols-[1fr_1fr] gap-x-4">
+            <div />
+            <div className="grid grid-cols-2 gap-2 text-center text-[0.55rem] uppercase tracking-[0.12em] text-muted">
+              <span>{t.rooms.individual}</span>
+              <span>{t.rooms.double}</span>
+            </div>
+          </div>
+          {room.weekdaySingle || room.weekdayDouble ? (
+            <div className="mt-2 grid grid-cols-[1fr_1fr] gap-x-4">
+              <span className="text-sand">{t.rooms.weekdayRates}</span>
+              <div className="grid grid-cols-2 gap-2 text-right text-ivory">
+                <span>
+                  {room.weekdaySingle ? formatPrice(room.weekdaySingle, lang) : "—"}
+                  {room.usd?.weekdaySingle && <small className="block text-[0.58rem] text-muted">{room.usd.weekdaySingle}</small>}
+                </span>
+                <span>
+                  {room.weekdayDouble ? formatPrice(room.weekdayDouble, lang) : "—"}
+                  {room.usd?.weekdayDouble && <small className="block text-[0.58rem] text-muted">{room.usd.weekdayDouble}</small>}
+                </span>
+              </div>
+            </div>
+          ) : null}
+          {room.weekendSingle || room.weekendDouble ? (
+            <div className="mt-2 grid grid-cols-[1fr_1fr] gap-x-4">
+              <span className="text-sand">{t.rooms.weekendRates}</span>
+              <div className="grid grid-cols-2 gap-2 text-right text-ivory">
+                <span>
+                  {room.weekendSingle ? formatPrice(room.weekendSingle, lang) : "—"}
+                  {room.usd?.weekendSingle && <small className="block text-[0.58rem] text-muted">{room.usd.weekendSingle}</small>}
+                </span>
+                <span>
+                  {room.weekendDouble ? formatPrice(room.weekendDouble, lang) : "—"}
+                  {room.usd?.weekendDouble && <small className="block text-[0.58rem] text-muted">{room.usd.weekendDouble}</small>}
+                </span>
+              </div>
+            </div>
+          ) : null}
+          {room.extraBed ? (
+            <div className="mt-2 flex justify-between border-t border-white/10 pt-2">
+              <span className="text-sand">{t.rooms.extraBed}</span>
+              <span className="text-right text-champagne">
+                {formatPrice(room.extraBed, lang)}
+                {room.usd?.extraBed && <small className="block text-[0.58rem] text-muted">{room.usd.extraBed}</small>}
+              </span>
+            </div>
+          ) : null}
+        </div>
+
         <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-white/10 py-5 text-sm">
           <div>
             <dt className="text-[0.55rem] uppercase tracking-[0.2em] text-muted">
@@ -258,6 +307,12 @@ function RoomDetailPanel({
             {formatPrice(room.price, lang)}
           </p>
           <p className="mt-1 text-xs text-muted">{t.rooms.rateNote}</p>
+          <p className="mt-2 text-[0.68rem] leading-relaxed text-sand/70">
+            {t.rooms.validity}
+          </p>
+          <p className="mt-1 text-[0.68rem] leading-relaxed text-sand/70">
+            {t.rooms.guarantee} · {t.rooms.vatNote}
+          </p>
         </div>
 
         <Button
