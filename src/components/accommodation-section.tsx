@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Button from "@mui/material/Button";
 import { ArrowUpRight } from "lucide-react";
 import { useLang } from "@/lib/i18n";
 import { rooms, type Room } from "@/lib/content";
 import { formatPrice } from "@/lib/utils";
+import { prefetchRoomImages } from "@/lib/room-images";
+import { useBnaUsdRate } from "@/lib/exchange-rate";
 import { Reveal } from "./reveal";
 import { SectionHeading } from "./section-heading";
 import { RoomDetailModal } from "./room-detail-modal";
@@ -14,9 +16,29 @@ import { RoomDetailModal } from "./room-detail-modal";
 export function AccommodationSection() {
   const { t, lang } = useLang();
   const [active, setActive] = useState<Room | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  // Load today's BNA rate early so USD prices are ready in the room modal.
+  useBnaUsdRate();
+
+  // As the section approaches, fetch each room's first modal photo in the
+  // background so opening a room is instant.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        prefetchRoomImages(rooms.map((room) => room.images[0]));
+      },
+      { rootMargin: "400px 0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="rooms" className="relative bg-charcoal py-24 lg:py-32">
+    <section ref={sectionRef} id="rooms" className="relative bg-charcoal py-24 lg:py-32">
       <div className="container-luxe">
         <Reveal>
           <SectionHeading
@@ -29,11 +51,13 @@ export function AccommodationSection() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {rooms.map((room, index) => (
-            <Reveal key={room.slug} delay={index * 0.06} className="h-full">
+            <Reveal key={room.slug} delay={(index % 3) * 0.05} duration={0.5} y={16} className="h-full">
               <article className="group flex h-full flex-col border border-white/10 bg-ink/40 transition-colors duration-500 hover:border-champagne/40">
                 <button
                   type="button"
                   onClick={() => setActive(room)}
+                  onPointerEnter={() => prefetchRoomImages(room.images)}
+                  onFocus={() => prefetchRoomImages(room.images)}
                   aria-label={`${t.common.viewDetails} — ${room.name[lang]}`}
                   className="theme-dark card-shine relative block aspect-[4/3] w-full overflow-hidden"
                 >

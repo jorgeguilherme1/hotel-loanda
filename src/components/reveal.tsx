@@ -9,6 +9,7 @@ type RevealProps = {
   delay?: number;
   y?: number;
   once?: boolean;
+  duration?: number;
 };
 
 export function Reveal({
@@ -17,6 +18,7 @@ export function Reveal({
   delay = 0,
   y = 28,
   once = true,
+  duration = 0.9,
 }: RevealProps) {
   const reduce = useReducedMotion();
 
@@ -26,7 +28,7 @@ export function Reveal({
       initial={reduce ? false : { opacity: 0, y }}
       whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once, margin: "-12% 0px -12% 0px" }}
-      transition={{ duration: 0.9, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

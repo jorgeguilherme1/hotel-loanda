@@ -12,6 +12,14 @@ import { useBooking } from "@/lib/booking-context";
 import type { Room } from "@/lib/content";
 import { cn, formatPrice } from "@/lib/utils";
 import { useMounted } from "@/lib/use-mounted";
+import { prefetchRoomImages, ROOM_MODAL_IMAGE } from "@/lib/room-images";
+import {
+  formatRateDate,
+  formatUsd,
+  useBnaUsdRate,
+  type BnaRate,
+} from "@/lib/exchange-rate";
+import type { Lang } from "@/lib/types";
 
 export function RoomDetailModal({
   room,
@@ -36,17 +44,17 @@ export function RoomDetailModal({
           <div
             aria-hidden
             onClick={onClose}
-            className="absolute inset-0 bg-ink/85 backdrop-blur-md"
+            className="absolute inset-0 bg-ink/90"
           />
           <motion.div
             role="dialog"
             aria-modal="true"
             aria-labelledby="room-detail-title"
-            initial={{ y: 48, opacity: 0 }}
+            initial={{ y: 24, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 24, opacity: 0 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-strong relative z-10 max-h-[94vh] w-full max-w-5xl overflow-y-auto sm:max-h-[90vh] lg:overflow-hidden"
+            exit={{ y: 12, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 max-h-[94vh] border border-white/10 bg-charcoal shadow-luxe w-full max-w-5xl overflow-y-auto sm:max-h-[90vh] lg:overflow-hidden"
           >
             <RoomDetailPanel key={room.slug} room={room} onClose={onClose} />
           </motion.div>
@@ -67,6 +75,12 @@ function RoomDetailPanel({
   const { t, lang } = useLang();
   const { open } = useBooking();
   const [index, setIndex] = useState(0);
+  const fx = useBnaUsdRate();
+
+  // Fetch the other photos of this room in the background.
+  useEffect(() => {
+    prefetchRoomImages(room.images);
+  }, [room.images]);
 
   useEffect(() => {
     const original = document.body.style.overflow;
@@ -99,31 +113,22 @@ function RoomDetailPanel({
     <div className="grid lg:grid-cols-[1.15fr_1fr]">
       <div className="theme-dark relative bg-ink">
         <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:h-full lg:min-h-[520px]">
-          <AnimatePresence mode="wait" initial={false}>
+          <AnimatePresence initial={false}>
             <motion.div
               key={safeIndex}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.35 }}
+              transition={{ duration: 0.25 }}
               className="absolute inset-0"
             >
-              {/* Blurred fill behind the photo, so any orientation fits without cropping. */}
-              <Image
-                src={room.images[safeIndex]}
-                alt=""
-                aria-hidden
-                fill
-                quality={75}
-                sizes="10vw"
-                className="scale-110 object-cover opacity-60 blur-2xl"
-              />
               <Image
                 src={room.images[safeIndex]}
                 alt={`${room.name[lang]} — ${safeIndex + 1}`}
                 fill
-                quality={85}
-                sizes="(max-width: 1024px) 100vw, 55vw"
+                loading="eager"
+                fetchPriority="high"
+                {...ROOM_MODAL_IMAGE}
                 className="object-contain"
               />
             </motion.div>
@@ -233,11 +238,11 @@ function RoomDetailPanel({
               <div className="grid grid-cols-2 gap-2 text-right text-ivory">
                 <span>
                   {room.weekdaySingle ? formatPrice(room.weekdaySingle, lang) : "—"}
-                  {room.usd?.weekdaySingle && <small className="block text-[0.58rem] text-muted">{room.usd.weekdaySingle}</small>}
+                  <Usd kwanzas={room.weekdaySingle} rate={fx} lang={lang} />
                 </span>
                 <span>
                   {room.weekdayDouble ? formatPrice(room.weekdayDouble, lang) : "—"}
-                  {room.usd?.weekdayDouble && <small className="block text-[0.58rem] text-muted">{room.usd.weekdayDouble}</small>}
+                  <Usd kwanzas={room.weekdayDouble} rate={fx} lang={lang} />
                 </span>
               </div>
             </div>
@@ -248,11 +253,11 @@ function RoomDetailPanel({
               <div className="grid grid-cols-2 gap-2 text-right text-ivory">
                 <span>
                   {room.weekendSingle ? formatPrice(room.weekendSingle, lang) : "—"}
-                  {room.usd?.weekendSingle && <small className="block text-[0.58rem] text-muted">{room.usd.weekendSingle}</small>}
+                  <Usd kwanzas={room.weekendSingle} rate={fx} lang={lang} />
                 </span>
                 <span>
                   {room.weekendDouble ? formatPrice(room.weekendDouble, lang) : "—"}
-                  {room.usd?.weekendDouble && <small className="block text-[0.58rem] text-muted">{room.usd.weekendDouble}</small>}
+                  <Usd kwanzas={room.weekendDouble} rate={fx} lang={lang} />
                 </span>
               </div>
             </div>
@@ -262,10 +267,17 @@ function RoomDetailPanel({
               <span className="text-sand">{t.rooms.extraBed}</span>
               <span className="text-right text-champagne">
                 {formatPrice(room.extraBed, lang)}
-                {room.usd?.extraBed && <small className="block text-[0.58rem] text-muted">{room.usd.extraBed}</small>}
+                <Usd kwanzas={room.extraBed} rate={fx} lang={lang} />
               </span>
             </div>
           ) : null}
+          {fx && (
+            <p className="mt-3 text-[0.6rem] text-muted">
+              {t.rooms.fxNote
+                .replace("{date}", formatRateDate(fx.date, lang))
+                .replace("{rate}", formatPrice(fx.rate, lang))}
+            </p>
+          )}
         </div>
 
         <dl className="mt-6 grid grid-cols-2 gap-4 border-y border-white/10 py-5 text-sm">
@@ -332,5 +344,23 @@ function RoomDetailPanel({
         </Button>
       </div>
     </div>
+  );
+}
+
+/** Dollar value at today's BNA rate; nothing while the rate is unavailable. */
+function Usd({
+  kwanzas,
+  rate,
+  lang,
+}: {
+  kwanzas?: number;
+  rate: BnaRate | null;
+  lang: Lang;
+}) {
+  if (!kwanzas || !rate) return null;
+  return (
+    <small className="block text-[0.58rem] text-muted">
+      {formatUsd(kwanzas, rate.rate, lang)}
+    </small>
   );
 }

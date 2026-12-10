@@ -102,6 +102,7 @@ const pt = {
     individual: "Ocupação individual",
     double: "Ocupação dupla",
     extraBed: "Cama extra",
+    fxNote: "Valores em USD ao câmbio do BNA de {date}: 1 USD = {rate}",
     galleryLabel: "Galeria do quarto",
   },
   experiences: {
@@ -306,6 +307,7 @@ const en: typeof pt = {
     individual: "Single occupancy",
     double: "Double occupancy",
     extraBed: "Extra bed",
+    fxNote: "USD amounts at the BNA rate of {date}: 1 USD = {rate}",
     galleryLabel: "Room gallery",
   },
   experiences: {

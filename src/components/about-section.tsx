@@ -27,8 +27,8 @@ export function AboutSection() {
 
       <div className="container-luxe grid items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
         <Reveal className="relative">
-          <div className="relative pt-3 pl-3 sm:pb-[22%]">
-            <div className="relative w-full sm:w-[88%]">
+          <div className="relative pt-3 pl-3 pb-[26%] sm:pb-[22%]">
+            <div className="relative w-[92%] sm:w-[88%]">
               <div
                 aria-hidden
                 className="pointer-events-none absolute -left-3 -top-3 h-full w-full border border-champagne/40"
@@ -43,7 +43,7 @@ export function AboutSection() {
                   className="object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
-                <div className="glass-strong absolute bottom-4 left-4 flex items-center gap-3 px-4 py-3">
+                <div className="glass-strong absolute left-3 top-3 flex items-center gap-3 px-3 py-2 sm:bottom-4 sm:left-4 sm:top-auto sm:px-4 sm:py-3">
                   <span className="h-px w-8 bg-champagne" />
                   <span className="text-[0.6rem] uppercase tracking-[0.2em] text-ivory/80">
                     {t.about.caption}
@@ -52,14 +52,14 @@ export function AboutSection() {
               </div>
             </div>
 
-            <div className="absolute bottom-0 right-0 hidden w-[46%] overflow-hidden border-4 border-ink shadow-luxe sm:block">
+            <div className="absolute bottom-0 right-0 w-[52%] overflow-hidden border-4 border-ink shadow-luxe sm:w-[46%]">
               <div className="relative aspect-[4/3]">
                 <Image
                   src="/images/about-room.webp"
                   alt={t.about.secondaryAlt}
                   fill
                   quality={85}
-                  sizes="(max-width: 1024px) 45vw, 320px"
+                  sizes="(max-width: 640px) 55vw, (max-width: 1024px) 45vw, 320px"
                   className="object-cover"
                 />
               </div>

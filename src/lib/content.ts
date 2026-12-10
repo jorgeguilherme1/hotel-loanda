@@ -41,13 +41,6 @@ export type Room = {
   weekendSingle?: number;
   weekendDouble?: number;
   extraBed?: number;
-  usd?: {
-    weekdaySingle?: string;
-    weekdayDouble?: string;
-    weekendSingle?: string;
-    weekendDouble?: string;
-    extraBed?: string;
-  };
   size: string;
   adults: number;
   children: number;
@@ -71,10 +64,6 @@ export const rooms: Room[] = [
     price: 89772.08,
     weekdaySingle: 89772.08,
     weekendSingle: 80794.87,
-    usd: {
-      weekdaySingle: "$92,26",
-      weekendSingle: "$83,03",
-    },
     size: "10,59 m²",
     adults: 1,
     children: 1,
@@ -98,13 +87,6 @@ export const rooms: Room[] = [
     weekendSingle: 124623,
     weekendDouble: 183870,
     extraBed: 30000,
-    usd: {
-      weekdaySingle: "$142,31",
-      weekdayDouble: "$209,96",
-      weekendSingle: "$128,08",
-      weekendDouble: "$188,97",
-      extraBed: "$30,83",
-    },
     size: "18,53 m²",
     adults: 2,
     children: 1,
@@ -128,13 +110,6 @@ export const rooms: Room[] = [
     weekendSingle: 100422.76,
     weekendDouble: 159399.41,
     extraBed: 30000,
-    usd: {
-      weekdaySingle: "$114,67",
-      weekdayDouble: "$182,02",
-      weekendSingle: "$103,21",
-      weekendDouble: "$163,82",
-      extraBed: "$30,83",
-    },
     size: "18,53 m²",
     adults: 2,
     children: 2,
@@ -158,13 +133,6 @@ export const rooms: Room[] = [
     weekendSingle: 162249.48,
     weekendDouble: 243374.22,
     extraBed: 30000,
-    usd: {
-      weekdaySingle: "$185,27",
-      weekdayDouble: "$277,91",
-      weekendSingle: "$166,75",
-      weekendDouble: "$250,12",
-      extraBed: "$30,83",
-    },
     size: "18,53 m²",
     adults: 2,
     children: 1,
@@ -194,10 +162,6 @@ export const rooms: Room[] = [
     price: 438584.68,
     weekdayDouble: 438584.68,
     weekendDouble: 438584.68,
-    usd: {
-      weekdayDouble: "$450,74",
-      weekendDouble: "$450,74",
-    },
     size: "18,53 m²",
     adults: 2,
     children: 1,
