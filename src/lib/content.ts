@@ -406,12 +406,12 @@ export const gallery: GalleryItem[] = [
     aspect: "aspect-[4/3]",
   },
   {
-    src: "/images/hero-exterior.webp",
+    src: "/images/events-room.webp",
     alt: {
-      pt: "Entrada principal do Hotel Loanda",
-      en: "Main entrance of Hotel Loanda",
+      pt: "Salão multiusos do Hotel Loanda com cadeiras brancas e palco",
+      en: "Multipurpose hall at Hotel Loanda with white chairs and stage",
     },
-    caption: { pt: "Entrada principal", en: "Main entrance" },
+    caption: { pt: "Salão multiusos", en: "Multipurpose hall" },
     aspect: "aspect-[4/3]",
   },
   {
